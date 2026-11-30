@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "config_version": 5,
+  "config_version": 6,
   "packages": [
     {
       "key_id": "8b92f7a52dd44e63a5aee6fa0165dda1",
@@ -32,6 +32,16 @@
       "sha256": "04f341875424eaf6e4f293d0b229ab9a1990f0b4be3c46188af38f91d6b5a96c",
       "min_app_version": "0.15.16",
       "config_version": 5,
+      "public_revisions": {},
+      "public_manifests": {},
+      "max_app_version_exclusive": "0.15.23"
+    },
+    {
+      "key_id": "9e8dc1bf",
+      "url": "https://wanda1416.github.io/lvjiang/member/packages/9e8dc1bf.bin",
+      "sha256": "614179f129d9c311f71ffdfb32813c6174b0f1cffab550c3f7e79f1c5b027480",
+      "min_app_version": "0.15.23",
+      "config_version": 6,
       "public_revisions": {},
       "public_manifests": {}
     }
