@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
-  "notice_version": 7,
-  "updated_at": "2026-10-08T02:10:20Z",
+  "notice_version": 8,
+  "updated_at": "2026-11-30T16:10:58Z",
   "notices": [
+    {
+      "id": "notice-0005-wechat-qr-and-feedback-channel",
+      "level": "info",
+      "title": "微信群二维码已更新，问题请优先用「反馈与建议」提交",
+      "body": "## 交流群二维码已更新\n\n菜单「帮助 → 反馈」→ 右上角「扫码加群」，可以看到最新的群二维码。\n\n如果你打开后看到的还是旧码（或扫码进不去），在同一个窗口点 **「刷新二维码」** 重新取一次。二维码图片会缓存在本机，换群后需要手动刷新才更新。\n\n## 遇到问题请优先用「反馈与建议」\n\n同一个对话框里的「反馈与建议」是作者最先看到的地方：\n\n- **类型 / 标题 / 描述** 说清情况，能截图就带上截图——比在群里发一句「用不了」有用得多；\n- **邮箱必填**，回复会发到这个邮箱；\n- 提交后作者会第一时间看到并回复。\n\n群里消息容易被刷走，问题和建议写在这里不会漏；日常交流、一般咨询仍然可以在群里说。\n",
+      "url": "",
+      "active": true,
+      "min_app_version": "",
+      "max_app_version_exclusive": "",
+      "published_at": "2026-11-30T16:10:58Z"
+    },
     {
       "id": "notice-0004-windows-false-positive-0.13.13",
       "level": "warning",
