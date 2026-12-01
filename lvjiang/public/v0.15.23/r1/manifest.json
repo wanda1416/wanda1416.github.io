@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "app_series": "0.15.23",
+  "revision": 1,
+  "baseline_sha256": "9a4d438878ad501fb7eb5a5a81575ef8f0d6293a6af108bba3dd6f15add7a6e9",
+  "archive_sha256": "dbedb7364790d0c57f3125ace81cef4cf2fa529e69761826b6762702dc7cf8ab",
+  "files": {
+    "layouts/android/resource/bag_equip_detail.json": "689e7859b0bc0288239f6a3dc64b227a873586ee0bb09fcb26fb06972446e893",
+    "layouts/desktop/resource/bag_detail.json": "da4b6fdc46cbea88b42e24d1ba77a1e3c8b7cc7310eed324226326777ecd9912",
+    "layouts/desktop/resource/bag_equip_detail.json": "3af75769a438a31118c25415d303d8e07b19edafb0813b80d984f878884a802a",
+    "workflows/subcall/navigation.wf": "611527b4a70d6b69ee5cd55cd9af9914c2e9406abe21e1ac76c78cb2ab59d05c"
+  },
+  "delete_files": [],
+  "ancestors": {}
+}

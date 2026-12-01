@@ -10,6 +10,11 @@
       "revision": 1,
       "manifest": "v0.15.10/r1/manifest.json",
       "sha256": "19c4ee896aa12d97d82ad011de9b8075ed72870697bdbf901934478abd648d71"
+    },
+    "0.15.23": {
+      "revision": 1,
+      "manifest": "v0.15.23/r1/manifest.json",
+      "sha256": "7d630c3f41405009ae3449a630aa8d1b42c9a2da0f56ad3ff65bb53d17c09c60"
     }
   }
 }
