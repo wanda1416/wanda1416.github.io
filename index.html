@@ -1,1 +1,328 @@
-Hello World
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>律匠 lvjiang · 通用视觉 RPA 引擎</title>
+<meta name="description" content="律匠（lvjiang）是通用视觉 RPA 引擎，通过截图识别、OCR 与模拟点击自动完成重复操作，支持 PC 与 Android，内置《燕云十六声》装备调律插件。">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="律匠 lvjiang · 通用视觉 RPA 引擎">
+<meta property="og:description" content="截图识别、OCR 与模拟点击驱动的桌面自动化工具，支持 PC 与 Android。">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f5f0;
+    --bg-soft: #efece5;
+    --panel: #ffffff;
+    --ink: #1d1f21;
+    --muted: #5f6469;
+    --line: #ded9cf;
+    --accent: #0f766e;
+    --accent-ink: #ffffff;
+    --accent-soft: #d9efeb;
+    --shadow: 0 12px 32px rgba(29, 31, 33, .08);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1214;
+      --bg-soft: #151a1c;
+      --panel: #171d1f;
+      --ink: #e9e7e2;
+      --muted: #9aa3a7;
+      --line: #2a3235;
+      --accent: #5eead4;
+      --accent-ink: #062a26;
+      --accent-soft: #123532;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+      "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 380px at 15% -10%, var(--accent-soft), transparent 62%),
+      var(--bg);
+  }
+  .hero .wrap { padding: 72px 0 56px; }
+  .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 10px 0 14px;
+    font-size: clamp(42px, 7vw, 66px);
+    line-height: 1.05;
+    letter-spacing: .02em;
+  }
+  .lede {
+    max-width: 660px;
+    margin: 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+  main .wrap { padding: 56px 0 24px; }
+  section + section { margin-top: 46px; }
+  h2 { margin: 0 0 14px; font-size: 22px; }
+  .section-lede { max-width: 720px; margin: 0 0 16px; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .endpoints {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .endpoints li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+  }
+  .endpoints li:first-child { border-top: 0; }
+  .endpoints p { margin: 0; font-size: 13px; color: var(--muted); }
+  code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-soft);
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .status { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; }
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .status strong { font-size: 14px; }
+  .status p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .series {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .series li {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    font-size: 13px;
+  }
+  .series .rev { margin-left: 6px; color: var(--muted); }
+  .steps { margin: 0; padding-left: 20px; color: var(--muted); }
+  .steps li + li { margin-top: 8px; }
+  .steps strong { color: var(--ink); }
+  footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    padding: 24px 0 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">LVJIANG · VISUAL RPA</p>
+    <h1>律匠</h1>
+    <p class="lede">
+      通用视觉 RPA 引擎。用截图识别、OCR 与模拟点击，把重复的桌面操作交给可编排的工作流。
+      PC 与 Android 双端，内置《燕云十六声》装备调律插件。
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/wanda1416/lvjiang/releases/latest">下载最新版</a>
+      <a class="btn" href="https://github.com/wanda1416/lvjiang/blob/HEAD/docs/60-guide/README.md">使用手册</a>
+      <a class="btn" href="https://github.com/wanda1416/lvjiang">查看源码</a>
+    </div>
+    <p class="note">不读取内存、不注入游戏进程、不上传游戏数据。直接操作端游窗口时，请以管理员身份启动。</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">它是什么</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>通用引擎 + 插件</h3>
+          <p>宿主只提供截图、识别、输入与调度等公共能力，游戏相关内容以插件挂载，可扩展到新的游戏或场景。</p>
+        </article>
+        <article class="card">
+          <h3>视觉识别流水线</h3>
+          <p>截图 → RapidOCR 文字识别 → 结构化解析 → 评分与决策，配合声明式场景与布局适配不同分辨率。</p>
+        </article>
+        <article class="card">
+          <h3>PC 与 Android</h3>
+          <p>桌面端可直接操作窗口、投屏或模拟器；手机端可安装 APK 独立执行任务，并与 PC 同步配置与结果。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="site-title">
+      <h2 id="site-title">本站用途</h2>
+      <p class="section-lede">
+        这里是律匠的 GitHub Pages 根页面。站点只托管客户端自动读取的公告与配置文件，不提供安装包镜像；
+        安装包、校验和与更新说明统一在 GitHub Releases 发布。
+      </p>
+      <ul class="endpoints">
+        <li><code>lvjiang/notices.json</code><p>客户端公告</p></li>
+        <li><code>lvjiang/public/index.json</code><p>公开配置索引与累计增量</p></li>
+        <li><code>lvjiang/member/index.json</code><p>会员配置索引，仅客户端通过授权后读取</p></li>
+        <li><code>lvjiang/feedback-qrcode.jpg</code><p>反馈与交流二维码</p></li>
+      </ul>
+      <div class="status">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <strong>公开配置系列</strong>
+          <p id="config-empty">正在读取公开配置…</p>
+          <ul class="series" id="config-list" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="start-title">
+      <h2 id="start-title">快速开始</h2>
+      <ol class="steps">
+        <li>从 <a href="https://github.com/wanda1416/lvjiang/releases/latest">GitHub Releases</a> 下载 Windows 安装包或便携版；Android 使用 APK。</li>
+        <li>启动后选择<strong>手游</strong>、<strong>端游</strong>或<strong>手游投屏</strong>连接方案；端游窗口模式以管理员身份启动。</li>
+        <li>打开任务页或脚本工作台执行；完整说明见<a href="https://github.com/wanda1416/lvjiang/blob/HEAD/docs/60-guide/README.md">用户手册</a>。</li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 律匠作者（lvjiang）· PolyForm Noncommercial 1.0.0</span>
+    <nav aria-label="相关链接">
+      <a href="https://github.com/wanda1416/lvjiang">源码</a>
+      <a href="https://github.com/wanda1416/lvjiang/releases">Releases</a>
+      <a href="https://github.com/wanda1416/lvjiang/issues">问题反馈</a>
+      <a href="https://github.com/wanda1416/lvjiang/blob/HEAD/PRIVACY.md">隐私说明</a>
+      <a href="https://github.com/wanda1416/lvjiang/blob/HEAD/README.en.md" lang="en">English</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const list = document.getElementById('config-list');
+    const empty = document.getElementById('config-empty');
+    const fail = (message) => { empty.textContent = message; empty.hidden = false; };
+
+    fetch('lvjiang/public/index.json', { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then((data) => {
+        const series = Object.entries(data.series || {})
+          .sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric: true }));
+        if (!series.length) {
+          fail('当前没有公开配置系列。');
+          return;
+        }
+        for (const [version, entry] of series) {
+          const item = document.createElement('li');
+          const name = document.createElement('span');
+          name.textContent = version;
+          const rev = document.createElement('span');
+          rev.className = 'rev';
+          rev.textContent = 'r' + (entry && entry.revision !== undefined ? entry.revision : '?');
+          item.append(name, rev);
+          list.append(item);
+        }
+        empty.hidden = true;
+        list.hidden = false;
+      })
+      .catch(() => fail('暂时无法读取公开配置索引。'));
+  })();
+</script>
+</body>
+</html>
