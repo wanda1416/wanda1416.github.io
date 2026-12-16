@@ -3,8 +3,8 @@
   "config_version": 9,
   "packages": [
     {
-      "key_id": "8b92f7a52dd44e63a5aee6fa0165dda1",
-      "url": "https://wanda1416.github.io/lvjiang/member/packages/8b92f7a52dd44e63a5aee6fa0165dda1.bin",
+      "key_id": "8b92f7a5",
+      "url": "https://wanda1416.github.io/lvjiang/member/packages/8b92f7a5.bin",
       "sha256": "5260464b05d5f4e5afd4c015ff7b9575d610cfda72c792bd32aa3f2f203a2606",
       "min_app_version": "0.15.0",
       "config_version": 3,
