@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "catalog_revision": 1,
+  "plugins": [
+    {
+      "id": "yysls_quiz",
+      "name": "答题助手",
+      "summary": "燕云十六声题库识别与自动答题辅助",
+      "tier": "public",
+      "required_level": 0,
+      "required_features": [],
+      "requires": [
+        "yysls"
+      ],
+      "environments": [
+        "desktop"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "plugin_api": 2,
+          "min_host_version": "0.15.28",
+          "max_host_version_exclusive": "",
+          "abi": "py3-none-any",
+          "key_id": "",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_quiz/1.0.0/yysls_quiz-1.0.0-py3-none-any.zip",
+          "sha256": "47661ca2d56f0ee7c7d6addb009fc1bd498cf30747855ab3dac191d2b7bfda47",
+          "size_bytes": 25991,
+          "published_at": "2026-12-16T12:35:15Z"
+        }
+      ]
+    }
+  ]
+}

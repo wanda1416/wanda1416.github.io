@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "catalog_revision": 1,
+  "plugins": [
+    {
+      "id": "mcp_server",
+      "name": "MCP 服务",
+      "summary": "本地 Streamable HTTP MCP 接入服务，供外部 AI Agent 调用律匠能力",
+      "tier": "member",
+      "required_level": 1,
+      "required_features": [
+        "lv1"
+      ],
+      "requires": [
+        "yysls"
+      ],
+      "environments": [
+        "desktop",
+        "headless"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "plugin_api": 2,
+          "min_host_version": "0.15.28",
+          "max_host_version_exclusive": "",
+          "abi": "cp312-win_amd64",
+          "key_id": "plg_mcp_server_6b81fd54",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_mcp_server_6b81fd54.bin",
+          "sha256": "c1a35b00000a8cfb0ab9ff57eb32f56294851d5324ad5ac2a0e1ef02f506f5bf",
+          "size_bytes": 11237085,
+          "published_at": "2026-12-16T12:35:14Z"
+        }
+      ]
+    }
+  ]
+}
