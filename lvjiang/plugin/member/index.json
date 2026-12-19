@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "catalog_revision": 1,
+  "catalog_revision": 4,
   "plugins": [
+    {
+      "id": "flow_schedule",
+      "name": "任务调度",
+      "summary": "多任务队列编排、定时触发与手机端批量投递",
+      "tier": "member",
+      "required_level": 1,
+      "required_features": [
+        "lv1"
+      ],
+      "requires": [],
+      "environments": [
+        "desktop",
+        "headless"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "plugin_api": 2,
+          "min_host_version": "0.16.0",
+          "max_host_version_exclusive": "",
+          "abi": "py3-none-any",
+          "key_id": "plg_flow_schedule_5e99b249",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_flow_schedule_5e99b249.bin",
+          "sha256": "149ec17a75303691bb634f41f4c6812984ab88429da4e3886a29a81896679a85",
+          "size_bytes": 353812,
+          "published_at": "2026-12-19T18:05:36Z"
+        }
+      ]
+    },
     {
       "id": "mcp_server",
       "name": "MCP 服务",
@@ -22,14 +51,45 @@
         {
           "version": "1.0.0",
           "plugin_api": 2,
-          "min_host_version": "0.15.28",
+          "min_host_version": "0.16.0",
           "max_host_version_exclusive": "",
           "abi": "cp312-win_amd64",
-          "key_id": "plg_mcp_server_6b81fd54",
-          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_mcp_server_6b81fd54.bin",
-          "sha256": "c1a35b00000a8cfb0ab9ff57eb32f56294851d5324ad5ac2a0e1ef02f506f5bf",
-          "size_bytes": 11237085,
-          "published_at": "2026-12-16T12:35:14Z"
+          "key_id": "plg_mcp_server_ca9166a9",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_mcp_server_ca9166a9.bin",
+          "sha256": "5ed0685309b6319a4d8278b808428ece32bd45e390e4db1347e6e75b5151d4b1",
+          "size_bytes": 11239437,
+          "published_at": "2026-12-19T18:05:37Z"
+        }
+      ]
+    },
+    {
+      "id": "yysls_premium",
+      "name": "高级功能",
+      "summary": "燕云十六声会员增强能力与扩展工作流",
+      "tier": "member",
+      "required_level": 1,
+      "required_features": [
+        "lv1"
+      ],
+      "requires": [
+        "yysls"
+      ],
+      "environments": [
+        "desktop",
+        "headless"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "plugin_api": 2,
+          "min_host_version": "0.16.0",
+          "max_host_version_exclusive": "",
+          "abi": "py3-none-any",
+          "key_id": "plg_yysls_premium_ed8fc10f",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_yysls_premium_ed8fc10f.bin",
+          "sha256": "1c58750eb2f8761c91daa353accf689ef43a139610e729961b850c906e9decdd",
+          "size_bytes": 21537,
+          "published_at": "2026-12-19T18:05:37Z"
         }
       ]
     }
