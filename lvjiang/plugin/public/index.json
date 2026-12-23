@@ -1,7 +1,33 @@
 {
   "schema_version": 1,
-  "catalog_revision": 2,
+  "catalog_revision": 4,
   "plugins": [
+    {
+      "id": "yysls_gomoku",
+      "name": "五子棋助手",
+      "summary": "燕云十六声五子棋自动对弈：识别棋盘并按棋型自动落子",
+      "tier": "public",
+      "required_level": 0,
+      "required_features": [],
+      "requires": [],
+      "environments": [
+        "desktop"
+      ],
+      "releases": [
+        {
+          "version": "1.0.1",
+          "plugin_api": 2,
+          "min_host_version": "0.16.1",
+          "max_host_version_exclusive": "",
+          "abi": "py3-none-any",
+          "key_id": "",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_gomoku/1.0.1/yysls_gomoku-1.0.1-py3-none-any.zip",
+          "sha256": "98f6a5d734b3b3dd3e1797fe8e288eb30e65e6573feac426feb702bac96d097b",
+          "size_bytes": 24967,
+          "published_at": "2026-12-23T12:54:13Z"
+        }
+      ]
+    },
     {
       "id": "yysls_quiz",
       "name": "答题助手",
@@ -9,9 +35,7 @@
       "tier": "public",
       "required_level": 0,
       "required_features": [],
-      "requires": [
-        "yysls"
-      ],
+      "requires": [],
       "environments": [
         "desktop"
       ],
@@ -27,6 +51,18 @@
           "sha256": "89c54d81b9ac80b997b15e0b6ae55de1dcc143333777ef8d7cdf81654e9af554",
           "size_bytes": 25988,
           "published_at": "2026-12-19T18:05:37Z"
+        },
+        {
+          "version": "1.0.1",
+          "plugin_api": 2,
+          "min_host_version": "0.16.1",
+          "max_host_version_exclusive": "",
+          "abi": "py3-none-any",
+          "key_id": "",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_quiz/1.0.1/yysls_quiz-1.0.1-py3-none-any.zip",
+          "sha256": "17af0dfb472609da74ee8305acb172487096f50c4d8465fb841fc74551bcfbf3",
+          "size_bytes": 26877,
+          "published_at": "2026-12-23T12:54:14Z"
         }
       ]
     }
