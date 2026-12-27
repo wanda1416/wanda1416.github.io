@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "catalog_revision": 4,
+  "catalog_revision": 5,
   "plugins": [
+    {
+      "id": "config_history",
+      "name": "配置历史",
+      "summary": "基于元数据组织配置与脚本修订历史，支持时间线对比与安全恢复",
+      "tier": "public",
+      "required_level": 0,
+      "required_features": [],
+      "requires": [],
+      "environments": [
+        "desktop",
+        "headless"
+      ],
+      "releases": [
+        {
+          "version": "1.0.3",
+          "plugin_api": 2,
+          "min_host_version": "0.16.3",
+          "max_host_version_exclusive": "",
+          "required_capabilities": {},
+          "abi": "py3-none-any",
+          "key_id": "",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/config_history/1.0.3/config_history-1.0.3-py3-none-any.zip",
+          "sha256": "0b729fa94de125b99bc98a5c5245290178cfa5fa41b22766cc9c3994ba98f140",
+          "size_bytes": 24472,
+          "published_at": "2026-12-27T09:17:22Z"
+        }
+      ]
+    },
     {
       "id": "yysls_gomoku",
       "name": "五子棋助手",
@@ -19,6 +47,7 @@
           "plugin_api": 2,
           "min_host_version": "0.16.1",
           "max_host_version_exclusive": "",
+          "required_capabilities": {},
           "abi": "py3-none-any",
           "key_id": "",
           "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_gomoku/1.0.1/yysls_gomoku-1.0.1-py3-none-any.zip",
@@ -45,6 +74,7 @@
           "plugin_api": 2,
           "min_host_version": "0.16.0",
           "max_host_version_exclusive": "",
+          "required_capabilities": {},
           "abi": "py3-none-any",
           "key_id": "",
           "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_quiz/1.0.0/yysls_quiz-1.0.0-py3-none-any.zip",
@@ -57,6 +87,7 @@
           "plugin_api": 2,
           "min_host_version": "0.16.1",
           "max_host_version_exclusive": "",
+          "required_capabilities": {},
           "abi": "py3-none-any",
           "key_id": "",
           "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/yysls_quiz/1.0.1/yysls_quiz-1.0.1-py3-none-any.zip",
