@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_revision": 5,
+  "catalog_revision": 6,
   "plugins": [
     {
       "id": "config_history",
@@ -27,6 +27,19 @@
           "sha256": "0b729fa94de125b99bc98a5c5245290178cfa5fa41b22766cc9c3994ba98f140",
           "size_bytes": 24472,
           "published_at": "2026-12-27T09:17:22Z"
+        },
+        {
+          "version": "1.0.4",
+          "plugin_api": 2,
+          "min_host_version": "0.16.3",
+          "max_host_version_exclusive": "",
+          "required_capabilities": {},
+          "abi": "py3-none-any",
+          "key_id": "",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/public/packages/config_history/1.0.4/config_history-1.0.4-py3-none-any.zip",
+          "sha256": "72fda09966bd3a6efbca2a40f1c50e1192e52b20a7481d0e1c119ed4dd8ec4c4",
+          "size_bytes": 24474,
+          "published_at": "2026-12-29T14:55:13Z"
         }
       ]
     },

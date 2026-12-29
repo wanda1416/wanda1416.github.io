@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_revision": 10,
+  "catalog_revision": 13,
   "plugins": [
     {
       "id": "flow_schedule",
@@ -57,6 +57,19 @@
           "sha256": "9bcb76f7ab04c5b7e7b38b9a54ede51b25f77ec226389f44ed923d7d2419eb75",
           "size_bytes": 370218,
           "published_at": "2026-12-27T09:17:22Z"
+        },
+        {
+          "version": "1.0.4",
+          "plugin_api": 2,
+          "min_host_version": "0.16.3",
+          "max_host_version_exclusive": "",
+          "required_capabilities": {},
+          "abi": "py3-none-any",
+          "key_id": "plg_flow_schedule_562fddeb",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_flow_schedule_562fddeb.bin",
+          "sha256": "bd3ea27d674e6a1b1206baef6c1e2a2bd0c6ad8a5b43065d1dc7eea940a5c974",
+          "size_bytes": 380731,
+          "published_at": "2026-12-29T14:55:13Z"
         }
       ]
     },
@@ -116,6 +129,19 @@
           "sha256": "17f2ae7323da70d4ca6fe7a5e8efbe13e51e3dc8b4c1936b920127a688a9ae6a",
           "size_bytes": 11069986,
           "published_at": "2026-12-27T09:17:23Z"
+        },
+        {
+          "version": "1.0.4",
+          "plugin_api": 2,
+          "min_host_version": "0.16.3",
+          "max_host_version_exclusive": "",
+          "required_capabilities": {},
+          "abi": "cp312-win_amd64",
+          "key_id": "plg_mcp_server_4208ec1e",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_mcp_server_4208ec1e.bin",
+          "sha256": "9c67d298efe8b55cd8d473caa86e36d82a0db01b1dde2791b12880a5ef700c36",
+          "size_bytes": 11073083,
+          "published_at": "2026-12-29T14:55:14Z"
         }
       ]
     },
@@ -174,6 +200,19 @@
           "sha256": "ec85c195f2d893faca531cfe02128714f406090ab0994ddc988bdb00366a6a8f",
           "size_bytes": 21401,
           "published_at": "2026-12-27T09:17:24Z"
+        },
+        {
+          "version": "1.0.4",
+          "plugin_api": 2,
+          "min_host_version": "0.16.3",
+          "max_host_version_exclusive": "",
+          "required_capabilities": {},
+          "abi": "py3-none-any",
+          "key_id": "plg_yysls_premium_e8e2270d",
+          "url": "https://wanda1416.github.io/lvjiang/plugin/member/packages/plg_yysls_premium_e8e2270d.bin",
+          "sha256": "9d472708726daa6e64030d50ece1aadc344fe5d85974625317598cf9ec96ff97",
+          "size_bytes": 21403,
+          "published_at": "2026-12-29T14:55:15Z"
         }
       ]
     }
